@@ -1,159 +1,176 @@
-# Traffic Signal Violation Detection System using Computer Vision
+### Traffic Signal Violation Detection System using Computer Vision
+#### Introduction
 
-> <h3><a href="https://youtu.be/PxHkKLUk_QM" target="_blank">Project Video Demonstration</a></h3>
+The Traffic Signal Violation Detection System is a computer vision–based project designed to automatically detect and classify traffic rule violations from video footage.
+The system focuses on three major types of violations frequently observed in traffic monitoring:
 
-> <h3><a href="https://drive.google.com/open?id=1H5RjHPJ0CK5yq2_3vwwo4CwZt1NXTeVB">Project Report</a></h3>
+1. Red Light Violation Detection
 
-> <h3><a href="https://drive.google.com/open?id=1l46H2pNTbLLcIFSHWsMtor-vlvNSA4Gu">Project Slide</a></h3>
+2. No Helmet Detection
 
-<br>
+3. Three-Person (Triple-Riding) Violation Detection
 
-![Violation_Detection_Frame](Images/Violation_Detection_Frame_Red.jpg)
+Using YOLOv3 for object detection and OpenCV for image processing, the system provides accurate and real-time violation alerts through an interactive Tkinter-based GUI. This project helps traffic authorities efficiently monitor traffic, reduce manual supervision, and enhance road safety.
 
-## INTRO
-<img src="Images/Workflow Diagram.jpg" alt="Workflow Diagram" align="right" width="250" />
-This is a software for practice of developing a system from completely scratch. Understanding this will help a lot in system development and basic structure of a system along with computer vision, GUI with python library Tkinter and basic opencv.
+#### Motivation
 
-Go [here](#quick-starting-the-project) if you don't have time.
+With the increasing number of vehicles, manual traffic monitoring has become inefficient and error-prone.
+This project aims to automate violation detection using computer vision, allowing traffic police to monitor multiple intersections simultaneously and respond to violations promptly and accurately.
 
-## Table of content
+#### Objectives
 
-- [Motivation](#motivation)
-- [Introduction](#introduction)
-- [Objectives](#objectives)
-- [Quick Starting the project](#quick-starting-the-project)
-- [System Overview](#system-overview)
-- [Methodology](#methodology)
-    - [Vehicle Classification](#vehicle-classification)
-    - [Violation Detection](#violation-detection)
-- [Implementation](#implementation)
-    - [Computer Vision](#computer-vision)
-    - [Graphical User Interface](#graphical-user-interface)
-- [Contributing](#contributing)
-- [Links and References](#links-and-references)
-- [Author](#author)
-- [Licensing](#licensing)
+Detect vehicles crossing the signal line during a red light.
 
-## Motivation
-This project is made for the third year second semester System Development (CSE-3200) course.
+Identify motorbike riders not wearing helmets.
 
-## Introduction
-The increasing number of cars in cities can cause high volume of traffic, and implies that traffic violations become more critical nowadays in Bangladesh and also around the world. This causes severe destruction of property and more accidents that may endanger the lives of the people. To solve the alarming problem and prevent such unfathomable consequences, traffic violation detection systems are needed. For which the system enforces proper traffic regulations at all times, and apprehend those who does not comply. A traffic violation detection system must be realized in real-time as the authorities track the roads all the time. Hence, traffic enforcers will not only be at ease in implementing safe roads accurately, but also efficiently; as the traffic detection system detects violations faster than humans. This system can detect traffic light violation in real-time. A user friendly graphical interface is associated with the system to make it simple for the user to operate the system, monitor traffic and take action against the violations of traffic rules.
+Detect instances of three or more people riding on a two-wheeler.
 
+Provide an easy-to-use GUI for monitoring and visualization.
 
-## Objectives
-The goal of the project is to automate the traffic signal violation detection system and make it easy for the traffic police department to monitor the traffic and take action against the violated vehicle owner in a fast and efficient way. Detecting and tracking the vehicle and their activities accurately is the main priority of the system. 
+Generate processed video output with all detected violations clearly marked.
 
-## Quick starting the project
-1. `git clone https://github.com/anmspro/Traffic-Signal-Violation-Detection-System.git`
-2. Change the directories in "Project-GUI.py" & "object_detection.py"
-3. If the `yolov3.weights` is not accessible, download the file from this <a href="https://pjreddie.com/media/files/yolov3.weights" target="_blank">link</a>.
-4. Install required python dependencies into your python virtual environment.
-5. `python Project-GUI.py`
+#### System Overview
 
-## System Overview
+The system processes video footage from traffic cameras and automatically identifies violations in real time.
+It consists of two primary components:
 
-![System Overview](Images/System_Flowchart.jpg)
-            
-     Figure-1: Flow diagram of traffic signal violation detection system.
-The System consists of two main components -
-* Vehicle detection model
-* A graphical user interface (GUI)
+Computer Vision Module
 
-First the video footage from the road side is sent to the system. Vehicles are detected from the footage. Tracking the activity of vehicles, system determines if there is any violation or not. Figure 1 shows how the system works.
+Uses YOLOv3 to detect vehicles, persons, and helmets.
 
-The Graphical User Interface (GUI) makes the system interactive for the user to use. User can monitor the traffic footage and get the alert of violation with the detected bounding box of vehicle. User can take further action using the GUI. 
+Analyzes object positions and relations to determine violations.
 
-## Methodology
-### Vehicle Classification
-From the given video footage, moving objects are detected. An object detection model YOLOv3 is used to classify those moving objects into respective classes. YOLOv3 is the third object detection algorithm in YOLO (You Only Look Once) family. It improved the accuracy with many tricks and is more capable of detecting objects. The classifier model is built with Darknet-53 architecture. Table-1 shows how the neural network architecture is designed. 
+Graphical User Interface (GUI)
 
-![Darknet Architecture](Images/Darknet-53.png)
+Allows users to load and process traffic videos.
 
+Displays real-time detection and violation alerts.
 
-### Violation detection
+Offers options to export processed videos for further review.
 
-The vehicles are detected using YOLOv3 model. After detecting the vehicles, violation cases are checked. A traffic line is drawn over the road in the preview of the given video footage by the user. The line specifies that the traffic light is red. Violation happens if any vehicle crosses the traffic line in red state.
+#### Methodology
+1. Red Light Violation Detection
 
-The detected objects have a green bounding box. If any vehicle passes the traffic light in red state, violation happens. After detecting violation, the bounding box around the vehicle becomes red.
+A virtual stop line is defined within the video frame.
 
+When the traffic signal is red, the system continuously checks the position of detected vehicles relative to this line.
 
-## Implementation
-### Computer Vision
-OpenCV is an open source computer vision and machine learning software library which is used in this project for image processing purpose. Tensorflow is used for implementing the vehicle classifier with darknet-53. 
+If any vehicle crosses the line during the red phase, it is classified as a red light violation.
 
+The violation is highlighted in the output and logged with frame details.
 
-### Graphical User Interface (GUI)
-The graphical user interface has all the options needed for the software. The software serves administration and other debugging purposes. We don’t need to edit code for any management. For example, if we need to open any video footage, we can do it with the Open item (Figure-2). 
+2. No Helmet Detection
 
-![Figure 2](Images/Initial_View.jpg)
+The model identifies persons and helmets in the frame.
 
-     Figure-2: Initial user interface view.
+For each detected two-wheeler rider, it checks for the presence of a helmet in the head region.
 
-Primarily, for the start of the project usage, the administrator needs to open a video footage using ‘Open’ item that can be found under ‘File’ (Figure-2). The administrator can open any video footage from the storage files (Figure-3).
+If no helmet is detected, it is flagged as a no helmet violation and recorded in the output.
 
-![Figure 3](Images/Open_Video.JPG)
+3. Three-Person (Triple-Riding) Violation Detection
 
-     Figure-3: Opening a video footage from storage.
+The system counts the number of persons detected in association with each two-wheeler.
 
-After opening a video footage from storage, the system will get a preview of the footage. The preview contains a frame from the given video footage. The preview is used to identify roads and draw a traffic line over the road. The traffic line drawn by administrator will act as a traffic signal line. To enable the line drawing feature, we need to select ‘Region of interest’ item from the ‘Analyze’ option (Figure-4). After that administrator will need to select two points to draw a line that specifies traffic signal.
+If more than two persons are detected, it is marked as a three-person violation.
 
-![Figure 4](Images/Select_Region_of_Interest.jpg)
+The violation details are shown in the output video.
 
-     Figure-4: Region of Interest (Drawing signal line)
+#### Implementation
+Computer Vision
 
-Selecting the region of interest will start violation detection system. The coordinates of the line drawn will be shown on console (Figure-5). The violation detection system will start immediately after the line is drawn. At first the weights will be loaded. Then the system will detect objects and check for violations. The output will be shown frame by frame from the GUI (Figure-6). 
+YOLOv3 is used for fast and accurate object detection.
 
-![Figure 5](Images/Line_Coordinates.JPG)
+OpenCV is utilized for video frame processing, bounding box rendering, and tracking.
 
-     Figure-5: Line Coordinates (from console)
+TensorFlow/Keras serves as the backend for model loading and prediction.
 
-![Figure 6](Images/Violation_Detection_Frame.jpg)
+Detection logic combines spatial relationships between detected objects to identify specific violations.
 
-     Figure-6: Final Output (on each frame)
+Graphical User Interface (GUI)
 
-The system will show output until the last frame of the footage. In background a ‘output.mp4’ will be generated. The file will be in ‘output’ folder of ‘Resources’. The process will be immediately terminated by clicking ‘q’.
+Built with Tkinter for user interaction and visualization.
 
-After processing a video footage, the administrator can add another video footage from the initial file manager (Figure-2). If the work is complete the administrator can quit using ‘Exit’ item from File option.
+Key functionalities include:
+
+Loading video footage from local storage.
+
+Defining region of interest (signal line) for red light detection.
+
+Starting and stopping detection sessions.
+
+Displaying live frames with detected violations.
+
+Exporting processed videos with violation highlights.
+
+Quick Start Guide
+
+Clone the repository:
+
+git clone https://github.com/yourusername/Traffic-Signal-Violation-Detection-System.git
 
 
-Libraries used for graphical user interface:
-* Tkinter
+Update directory paths in:
+
+Project-GUI.py
+
+object_detection.py
+
+Download YOLOv3 weights from the official source:
+https://pjreddie.com/media/files/yolov3.weights
+
+Install the required dependencies:
+
+pip install -r requirements.txt
 
 
-## Contributing
-The main reason to publish something open source, is that anyone can just jump in and start contributing to my project.
-So If you'd like to contribute, please fork the repository and use a feature branch. Pull requests are warmly welcome.
+Run the project:
 
-## Links and References
-- Project homepage: https://github.com/anmspro/Traffic-Signal-Violation-Detection-System
-- Repository: https://github.com/anmspro/Traffic-Signal-Violation-Detection-System.git
-- Issue tracker: https://github.com/anmspro/Traffic-Signal-Violation-Detection-System/issues
-- G. Ou, Y. Gao and Y. Liu, "Real TimeVehicularTrafficViolationDetectioninTrafficMonitorin gStream," in 2012 IEEE/WIC/ACM , Beijing, China , 2012.
-- X. Wang, L.-M. Meng, B. Zhang, J. Lu and K.-L.Du, "A Video-based Traffic Violation Detection System," in MEC, Shenyang, China, 2013.
-- Joseph Redmon and Ali Farhadi, "YOLOv3: An Incremental Improvement".
-- https://machinelearningmastery.com/how-to-perform-object-detection-with-yolov3-in-keras
-- In case of any help you may need from me, please contact abunomanmd.sakib@gmail.com directly without any hesitation! I will be glad to help you.
+python Project-GUI.py
 
-## Author
-Abu Noman Md. Sakib, Pias Roy<br>
-abunomanmd.sakib@gmail.com<br>
-pias.kuet@gmail.com<br>
-Student at Department of Computer Science and Engineering<br>
-Khulna University of Engineering & Technology, Khulna<br>
-Bangladesh
+Libraries and Tools Used
 
-<b> Supervised under </b><br>
-Mahmudul Hasan Shauqi<br>
-mahmudulhasanshauqi@gmail.com<br>
-Lecturer<br>
-Dept. of Computer Science and Engineering<br>
-Khulna University of Engineering & Technology<br>
+OpenCV – Video and image processing
 
-## Licensing
-The code in this project is licensed under GNU GPLv3 license.
+TensorFlow / Keras – Deep learning model handling
 
-## Stargazers over time
+Tkinter – GUI creation
 
-![Stargazers over time](https://starchart.cc/anmspro/Traffic-Signal-Violation-Detection-System.svg)
-      
+NumPy – Array and matrix operations
+
+Pandas – Data logging and analysis (optional)
+
+Output
+
+The system produces an output video file (output/output.mp4) containing frames with annotated violations.
+
+Each violation (red light, no helmet, or triple riding) is highlighted in real time.
+
+Console logs show detailed timestamps and violation types for each detected event.
+
+Contributing
+
+Contributions are welcome!
+Fork this repository, create a new branch, and submit a pull request with a detailed explanation of your improvements.
+All contributions will be reviewed before merging.
+
+#### References
+
+Joseph Redmon and Ali Farhadi, “YOLOv3: An Incremental Improvement”
+
+X. Wang et al., “A Video-based Traffic Violation Detection System”, MEC, 2013
+
+G. Ou et al., “Real-Time Vehicular Traffic Violation Detection in Monitoring Streams”, IEEE/WIC/ACM, 2012
+
+How to Perform Object Detection with YOLOv3 in Keras
+
+#### Author
+
+Rhythm Bhetwal
+Department of Computer Science and Engineering
+Email: [rhythmbhetwal77@gmail.com]
+GitHub: github.com/mythrhyth
+
+#### License
+
+This project is licensed under the GNU General Public License v3 (GPLv3).
+You are free to use, modify, and distribute the code under the same license terms.
