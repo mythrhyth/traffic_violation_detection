@@ -1,0 +1,66 @@
+mode=rgb
+max=0.0
+probs=None
+model_names={0: 'head', 1: 'helmet', 2: 'person'}
+best_res_dir=['__class__', '__delattr__', '__dict__', '__dir__', '__doc__', '__eq__', '__firstlineno__', '__format__', '__ge__', '__getattr__', '__getattribute__', '__getitem__', '__getstate__', '__gt__', '__hash__', '__init__', '__init_subclass__', '__le__', '__len__', '__lt__', '__module__', '__ne__', '__new__', '__reduce__', '__reduce_ex__', '__repr__', '__setattr__', '__sizeof__', '__static_attributes__', '__str__', '__subclasshook__', '__weakref__', '_apply', '_keys', 'boxes', 'cpu', 'cuda', 'keypoints', 'masks', 'names', 'new', 'numpy', 'obb', 'orig_img', 'orig_shape', 'path', 'plot', 'probs', 'save', 'save_crop', 'save_dir', 'save_txt', 'show', 'speed', 'summary', 'to', 'to_csv', 'to_df', 'to_json', 'update', 'verbose']
+best_res_repr=ultralytics.engine.results.Results object with attributes:
+
+boxes: ultralytics.engine.results.Boxes object
+keypoints: None
+masks: None
+names: {0: 'head', 1: 'helmet', 2: 'person'}
+obb: None
+orig_img: array([[[ 83,  98,  79],
+        [ 83,  98,  79],
+        [ 77,  92,  73],
+        ...,
+        [ 64,  72,  61],
+        [ 67,  75,  62],
+        [ 67,  75,  62]],
+
+       [[ 83,  98,  79],
+        [ 83,  98,  79],
+        [ 77,  92,  73],
+        ...,
+        [ 64,  72,  61],
+        [ 67,  75,  62],
+        [ 67,  75,  62]],
+
+       [[ 79,  94,  75],
+        [ 79,  94,  75],
+        [ 74,  89,  70],
+        ...,
+        [ 61,  69,  58],
+        [ 64,  72,  59],
+        [ 64,  72,  59]],
+
+       ...,
+
+       [[163, 181, 169],
+        [163, 181, 169],
+        [158, 176, 164],
+        ...,
+        [ 41,  56,  79],
+        [ 46,  61,  84],
+        [ 46,  61,  84]],
+
+       [[176, 194, 182],
+        [176, 194, 182],
+        [171, 189, 177],
+        ...,
+        [ 41,  56,  79],
+        [ 46,  61,  84],
+        [ 46,  61,  84]],
+
+       [[176, 194, 182],
+        [176, 194, 182],
+        [171, 189, 177],
+        ...,
+        [ 41,  56,  79],
+        [ 46,  61,  84],
+        [ 46,  61,  84]]], shape=(224, 224, 3), dtype=uint8)
+orig_shape: (224, 224)
+path: 'image0.jpg'
+probs: None
+save_dir: None
+speed: {'preprocess': 15.536899998551235, 'inference': 959.1079000092577, 'postprocess': 1.3210999895818532}
